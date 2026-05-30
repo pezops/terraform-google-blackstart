@@ -1,0 +1,7 @@
+name: test-cloudsql-mgmt
+operations:
+  - id: manage-instance
+    module: google_cloudsql_managed_instance
+    inputs:
+      project: my-project-id
+      instance: test-db

@@ -1,0 +1,25 @@
+repos:
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.106.0
+    hooks:
+      - id: terraform_fmt
+      - id: terraform_wrapper_module_for_each
+        args:
+          - --args=--module-repo-org=pezops
+          - --args=--module-repo-shortname=blackstart
+          - --args=--module-repo-provider=google
+      - id: terraform_docs
+        args:
+          - --args=--lockfile=false
+      - id: terraform_tflint
+      - id: terraform_validate
+        args:
+          - --hook-config=--retry-once-with-cleanup=true
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: prettier --write
+        language: system
+        files: \.(md|ya?ml|json)$
+        exclude: (^|/)(modules|examples|wrappers)/.*/README\.md$
