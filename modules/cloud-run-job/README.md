@@ -64,7 +64,7 @@ No modules.
 | <a name="input_attempt_deadline"></a> [attempt\_deadline](#input\_attempt\_deadline) | Optional Cloud Scheduler attempt deadline duration (for example 180s). | `string` | `null` | no |
 | <a name="input_container_args"></a> [container\_args](#input\_container\_args) | Container args passed to the Cloud Run job. | `list(string)` | `[]` | no |
 | <a name="input_container_env"></a> [container\_env](#input\_container\_env) | Additional plain-text environment variables for the Cloud Run job. | `map(string)` | `{}` | no |
-| <a name="input_container_env_secrets"></a> [container\_env\_secrets](#input\_container\_env\_secrets) | Secret Manager-backed environment variables keyed by env var name. | <pre>map(object({<br/>    secret  = string<br/>    version = optional(string, "latest")<br/>  }))</pre> | `{}` | no |
+| <a name="input_container_env_secrets"></a> [container\_env\_secrets](#input\_container\_env\_secrets) | Secret Manager-backed environment variables keyed by env var name. | <pre>map(object({<br/>    secret  = string<br/>    version = optional(string)<br/>  }))</pre> | `{}` | no |
 | <a name="input_create_service_account"></a> [create\_service\_account](#input\_create\_service\_account) | Create a runtime service account for the Cloud Run job. | `bool` | `true` | no |
 | <a name="input_image"></a> [image](#input\_image) | Optional full image reference override. If set, it takes precedence over image\_registry/image\_repository/image\_tag. | `string` | `null` | no |
 | <a name="input_image_registry"></a> [image\_registry](#input\_image\_registry) | Container registry host. | `string` | `"ghcr.io"` | no |

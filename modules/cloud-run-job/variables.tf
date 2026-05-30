@@ -62,8 +62,11 @@ variable "service_account_email" {
   default     = null
 
   validation {
-    condition     = var.create_service_account || (var.service_account_email != null && trimspace(var.service_account_email) != "")
-    error_message = "service_account_email must be set when create_service_account=false."
+    condition = (
+      var.service_account_email == null ||
+      trimspace(var.service_account_email) != ""
+    )
+    error_message = "Service account email must be null or a non-empty string."
   }
 }
 
@@ -88,7 +91,7 @@ variable "container_env" {
 variable "container_env_secrets" {
   type = map(object({
     secret  = string
-    version = optional(string, "latest")
+    version = optional(string)
   }))
   description = "Secret Manager-backed environment variables keyed by env var name."
   default     = {}
@@ -136,7 +139,7 @@ variable "workflow_source" {
 
   validation {
     condition     = contains(["env", "gcs"], var.workflow_source)
-    error_message = "workflow_source must be one of: env, gcs."
+    error_message = "Workflow source must be one of: env, gcs."
   }
 }
 
@@ -147,10 +150,10 @@ variable "workflow_yaml" {
 
   validation {
     condition = (
-      var.workflow_source != "env" ||
-      (var.workflow_yaml != null && trimspace(var.workflow_yaml) != "")
+      var.workflow_yaml == null ||
+      trimspace(var.workflow_yaml) != ""
     )
-    error_message = "workflow_yaml must be set when workflow_source=env."
+    error_message = "Workflow YAML must be null or a non-empty string."
   }
 }
 
@@ -161,10 +164,10 @@ variable "workflow_gcs_bucket" {
 
   validation {
     condition = (
-      var.workflow_source != "gcs" ||
-      (var.workflow_gcs_bucket != null && trimspace(var.workflow_gcs_bucket) != "")
+      var.workflow_gcs_bucket == null ||
+      trimspace(var.workflow_gcs_bucket) != ""
     )
-    error_message = "workflow_gcs_bucket must be set when workflow_source=gcs."
+    error_message = "Workflow GCS bucket must be null or a non-empty string."
   }
 }
 
@@ -175,9 +178,9 @@ variable "workflow_gcs_object" {
 
   validation {
     condition = (
-      var.workflow_source != "gcs" ||
-      (var.workflow_gcs_object != null && trimspace(var.workflow_gcs_object) != "")
+      var.workflow_gcs_object == null ||
+      trimspace(var.workflow_gcs_object) != ""
     )
-    error_message = "workflow_gcs_object must be set when workflow_source=gcs."
+    error_message = "Workflow GCS object must be null or a non-empty string."
   }
 }
