@@ -1,4 +1,4 @@
-# Basic Cloud Run Job
+# Blackstart Cloud Run Job – Basic Example
 
 This example deploys the `cloud-run-job` module with a small workflow YAML file passed directly to
 the Cloud Run job environment. It is intended as the minimal starting point for running Blackstart

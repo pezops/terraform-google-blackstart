@@ -2,11 +2,14 @@
 
 Terraform modules for deploying Blackstart on Google Cloud.
 
-This repository is a module collection. It intentionally does not expose a root Terraform module
-from the repository root. Consumers should source a specific submodule from `modules/`.
+## Examples
 
-## Modules
+| Example                                                                                                                 | Description                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [`cloud-run-job-basic`](https://github.com/pezops/terraform-google-blackstart/tree/master/examples/cloud-run-job-basic) | Minimal example using an env-sourced workflow.                                            |
+| [`cloud-run-job-full`](https://github.com/pezops/terraform-google-blackstart/tree/master/examples/cloud-run-job-full)   | Full example with a GCS workflow, remote Artifact Registry proxy, and runtime IAM grants. |
 
-| Module                                     | Description           |
-| ------------------------------------------ | --------------------- |
-| [`cloud-run-job`](./modules/cloud-run-job) | Cloud Run job module. |
+## License
+
+Apache-2.0 Licensed. See
+[LICENSE](https://github.com/pezops/terraform-google-blackstart/blob/master/LICENSE).

@@ -1,4 +1,4 @@
-# Full Cloud Run Job
+# Blackstart Cloud Run Job – Full Example
 
 This example deploys the `cloud-run-job` module with a GCS-hosted workflow and supporting Google
 Cloud resources. It demonstrates a more complete Blackstart Cloud Run job configuration, including
@@ -53,7 +53,7 @@ bucket so the job can read the workflow at execution time.
 
 | Name | Version |
 | ---- | ------- |
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
 | <a name="requirement_google"></a> [google](#requirement\_google) | >= 5.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | >= 3.6 |
 
