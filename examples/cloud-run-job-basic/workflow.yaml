@@ -1,0 +1,6 @@
+name: cloud-run-example
+operations:
+  - id: check
+    module: mock
+    inputs:
+      pass: true
